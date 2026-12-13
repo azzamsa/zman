@@ -2,7 +2,6 @@ use clap::Parser;
 use std::{process, sync::Arc};
 
 use anyhow::Result;
-use jiff::Zoned;
 
 use zman::{
     cli::{Opts, Period},
@@ -20,7 +19,7 @@ fn main() {
 fn run() -> Result<()> {
     let opts = Arc::new(Opts::parse());
 
-    let today = Zoned::now().date();
+    let today = zman::today();
     let mut printer = Printer::new(Arc::clone(&opts));
     match opts.period {
         Period::Year => {

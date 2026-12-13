@@ -1,12 +1,13 @@
 use std::process::Command;
 
 use anyhow::Result;
-use assert_cmd::{crate_name, prelude::*};
+use assert_cmd::{pkg_name, prelude::*};
 use predicates::prelude::*; // Import chrono's prelude to use DateTime<Utc> and Local.
+use zman::today;
 
 #[test]
 fn help() -> Result<()> {
-    let mut cmd = Command::cargo_bin(crate_name!())?;
+    let mut cmd = Command::cargo_bin(pkg_name!())?;
 
     cmd.arg("-h");
     cmd.assert()
@@ -17,7 +18,7 @@ fn help() -> Result<()> {
 
 #[test]
 fn year() -> Result<()> {
-    let mut cmd = Command::cargo_bin(crate_name!())?;
+    let mut cmd = Command::cargo_bin(pkg_name!())?;
 
     cmd.arg("year");
     cmd.assert().success().stdout(predicate::str::contains("%"));
@@ -26,7 +27,7 @@ fn year() -> Result<()> {
 
 #[test]
 fn year_json() -> Result<()> {
-    let mut cmd = Command::cargo_bin(crate_name!())?;
+    let mut cmd = Command::cargo_bin(pkg_name!())?;
 
     cmd.arg("year").arg("-J");
     cmd.assert().success().stdout(predicate::str::contains("}"));
@@ -35,7 +36,7 @@ fn year_json() -> Result<()> {
 
 #[test]
 fn full_bar() -> Result<()> {
-    let mut cmd = Command::cargo_bin(crate_name!())?;
+    let mut cmd = Command::cargo_bin(pkg_name!())?;
 
     cmd.arg("year").arg("--full-bar").arg("▮");
 
@@ -52,7 +53,7 @@ fn full_bar() -> Result<()> {
 
 #[test]
 fn rest_bar() -> Result<()> {
-    let mut cmd = Command::cargo_bin(crate_name!())?;
+    let mut cmd = Command::cargo_bin(pkg_name!())?;
 
     cmd.arg("year").arg("--rest-bar").arg("▯");
 
@@ -66,8 +67,4 @@ fn rest_bar() -> Result<()> {
     cmd.assert().success();
 
     Ok(())
-}
-
-fn today() -> jiff::civil::Date {
-    jiff::Zoned::now().date()
 }
