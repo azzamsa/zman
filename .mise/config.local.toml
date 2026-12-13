@@ -1,0 +1,14 @@
+[tools]
+"cargo:bacon" = "latest"
+"cargo:cargo-nextest" = "latest"
+
+[tasks.dev]
+interactive = true
+alias = "d"
+description = "Develop the app"
+run = ["bacon", "mise run lint"]
+
+[tasks."test:next"]
+hide = true
+description = "Test the codebase"
+run = "cargo nextest run --all-features"
